@@ -22,21 +22,22 @@ def page9904(game_state: dict) -> int:
 
 
     if choix == "1":
-        if game_state["competences"] == 3:
+        if game_state["competences"]["FORCE"] == 3:
             print("Tu petes le coffre en un coup")
             ...
             res = 9907
-        if game_state["competences"] == 2:
+        elif game_state["competences"]["FORCE"] == 2:
             print("Tu arrives a casser le coffre mais tu fais mal a la main")
             prendre_degats(game_state, 5, True)
-        if game_state["competences"] == 1:
+        elif game_state["competences"]["FORCE"] == 1:
             print("Tu te DETRUIS le bras sur le bois")
-            pv :int = prendre_degats(game_state, 15)
+            prendre_degats(game_state, 15)
+            pv : int = game_state["pv"]           
             if pv <= 0:
                 res = -2
             else:
-                res = 9907
-    if choix == "2":
+                res = 9904
+    elif choix == "2":
         print("Entre le code à 3 chiffres.")
         code_joueur : str = ""
         code_secret : str = "425"

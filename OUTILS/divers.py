@@ -13,9 +13,10 @@ def prendre_degats(etat : dict, degats : int, afficher: bool = True) -> int:
 
 
 
-liste_mot : list = ["CHIEN", "POMME", "ADIEU", "MERDE"]
 def wordle() -> bool:
     gagne : bool = False
+
+    liste_mot : list = ["CHIEN", "POMME", "ADIEU", "MERDE"]
 
     mot_secret : str = choice(liste_mot)
 
@@ -99,9 +100,11 @@ def afficher_mot(mot : str, couleurs : str) -> None:
 
     return res
 
-mot_directions : dict = {"N" : "Nord", "S":"Sud", "E":"Est", "O":"Ouest"}
 def afficher_page_backrooms(pieces_adjacentes: dict) -> None:
     res : None = None
+
+    mot_directions : dict = {"N" : "Nord", "S":"Sud", "E":"Est", "O":"Ouest"}
+
 
     print("Tu vas où? Tes choix sont:")
     for direction in pieces_adjacentes:
