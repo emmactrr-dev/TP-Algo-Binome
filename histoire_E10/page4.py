@@ -3,9 +3,9 @@ def page4(game_state:dict)->int:
 
     print("")
 
-    print("Devant toi 3 porte")
+    print("Devant toi 3 portes, une torche qui les éclaire.")
     print("Choisis ta porte")
-    print("1- Force . 2- Dexterite . 3- Intelligence . 4- Tu voles la torche")
+    print("1- Force . 2- Chance . 3- Intelligence . 4- Tu voles la torche")
 
     choix: str = input("> ")
 

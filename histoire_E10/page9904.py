@@ -25,7 +25,7 @@ def page9904(game_state: dict) -> int:
         if game_state["competences"]["FORCE"] == 3:
             print("Tu petes le coffre en un coup")
             ...
-            res = 9907
+            res = 9909
         elif game_state["competences"]["FORCE"] == 2:
             print("Tu arrives a casser le coffre mais tu fais mal a la main")
             prendre_degats(game_state, 5, True)
@@ -63,9 +63,8 @@ def page9904(game_state: dict) -> int:
         if abandon:
             res = 9904
         else:
-            ### coffre ouvert
+            #ouvre coffre
             res = 9909
-        """verif if code trouve ou abandon"""
     else:
         print("Choix Invalide!")
         res = 9904

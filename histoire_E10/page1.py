@@ -5,7 +5,7 @@ def page1(game_state: dict) -> int:
 
     print("")
 
-    print("Bonjour", game_state["nom"], "tu te réveilles dans un donjon.")
+    print("Bonjour", game_state["nom"], "tu te réveilles dans une cellule.")
     print(" //// ") # TODO : ECRIRE LE TEXTE
 
     print("Une porte est devant toi, que fais-tu?")

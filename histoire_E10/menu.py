@@ -1,4 +1,4 @@
-liste_competences : list = ["FORCE", "INTELLIGENCE", "DEXTERITE"]
+liste_competences : list = ["FORCE", "INTELLIGENCE", "CHANCE"]
 
 def menu() -> dict:
     game_state : dict = {}
@@ -8,7 +8,7 @@ def menu() -> dict:
     nom : str = input("> ")
     
     
-    print("Tu as trois compétences: Force, Intelligence et Dextérité.")
+    print("Tu as trois compétences: Force, Intelligence et Chance.")
     print("Tu dois choisir une compétence HAUTE, MOYENNE et BASSE.")
 
     competences : dict = {}
@@ -48,9 +48,10 @@ def menu() -> dict:
     game_state = {
         "nom" : nom, 
         "pv" : 10,
-        "defense" : competences["DEXTERITE"],
+        "defense" : 1,
         "attaque" : 2 * competences["FORCE"],
         "competences" : competences,
+        "tension" : 0,
         "inventaire" : [],
 
         "piece 2 cherchée" : False
@@ -64,7 +65,7 @@ def choix_competence(niveau_competence : str, competences : dict) -> int:
     reponse_acceptee : bool = False
     while not reponse_acceptee:
         print("Quelle est ta compétence", niveau_competence)
-        print("0 - FORCE . 1 - INTELLIGENCE . 2 - DEXTERITE")
+        print("0 - FORCE . 1 - INTELLIGENCE . 2 - CHANCE")
         res = int(input("> "))
 
         if res in [0,1,2] and liste_competences[res] not in competences:

@@ -13,10 +13,10 @@ def page3(game_state: dict) -> int:
         print("Tu équipes l'armure")
         print("DEF :", game_state["defense"], "->", game_state["defense"] + 2)
         game_state["defense"] = game_state["defense"] + 2
-        res = 6
+        res = 2300
     elif choix == 2:
         print("Tu n'équipes pas l'armure et tu passes à la prochaine pièce")
-        res = 6
+        res = 2300
     else:
         print("Choix invalide!")
         res = 3

@@ -29,31 +29,28 @@ def page2(game_state: dict) -> int:
             res = -1
         
     elif choix == "2":
-        dexterite :int = game_state["competences"]["DEXTERITE"]
+        chance :int = game_state["competences"]["CHANCE"]
         if force == 3:
             print("Tu sautes tellement haut que tu te retrouves dans la pièce au dessus")
             res = 3
-        elif dexterite == 3:
+        elif chance == 3:
             print("Tu sautes au-dessus")
             res = 4
-        elif dexterite == 2:
+        elif chance == 2:
             print("Tu réussis à sauter au dessus, mais tu galères et tu te fais mordre")
             prendre_degats(game_state, 3)
             res = 4
-        elif dexterite == 1:
+        elif chance == 1:
             print("Tu trébuches et tu tombes dans un autre trou.")
             res = 5
 
     elif choix == "3":
-
         if game_state["piece 2 cherchée"]:
             print("Tu as déjà cherché cette pièce, tu ne trouves rien d'autre")
             res = 2
             
         else:
             res = 7
-
-            
             
 
     else:
