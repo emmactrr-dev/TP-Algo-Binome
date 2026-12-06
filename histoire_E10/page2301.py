@@ -1,3 +1,4 @@
+from OUTILS.divers import ajouter_tension
 def page2301(game_state: dict) -> int:
     res : int = -2
 
@@ -7,7 +8,7 @@ def page2301(game_state: dict) -> int:
     if choix == "1":
         res = 2304
     elif choix == "2" and not game_state["a cherché piece 2301"]:
-        game_state["tension"] = game_state["tension"] + 3
+        ajouter_tension(game_state, 3)
         res = 23015
     elif choix == "3":
         res = 2300

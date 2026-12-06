@@ -1,3 +1,4 @@
+from OUTILS.divers import ajouter_tension
 def page23022(game_state: dict) -> int:
     res : int = -2
 
@@ -6,7 +7,7 @@ def page23022(game_state: dict) -> int:
     choix : str = input("> ")
 
     if choix == "1":
-        game_state["tension"] += 1
+        ajouter_tension(game_state, 1)
         #reaction au bruit
         
         if "poulet" in game_state["inventaire"]:

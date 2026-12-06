@@ -1,9 +1,13 @@
+
 from OUTILS.divers import prendre_degats
+from ASCII.ascii_porte import ascii_porte
 
 def page1(game_state: dict) -> int:
     res : int = -2
 
     print("")
+
+    ascii_porte()
 
     print("Bonjour", game_state["nom"], "tu te réveilles dans une cellule.")
     print(" //// ") # TODO : ECRIRE LE TEXTE

@@ -1,8 +1,6 @@
 def page23021(game_state: dict) -> int: # piece 2302 allumée
     res : int = -2
 
-    print("TENSION:", game_state["tension"])
-
     # le bruit fait réagir le monstre mais pas la lumière (a decrire)
 
     print("1. Avance . 2. Retourne sur tes pas")
