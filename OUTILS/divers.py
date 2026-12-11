@@ -12,24 +12,31 @@ def prendre_degats(etat : dict, degats : int, afficher: bool = True) -> int:
     return degats_pris
 
 
-
-def wordle() -> bool:
+def wordle(game_state: dict, essais_max : int) -> bool:
     gagne : bool = False
 
-    liste_mot : list = ["CHIEN", "POMME", "ADIEU", "MERDE"]
+    # On ouvre le fichier txt contenant la liste de tous les mots (open), on la lit (.read) et on la convertie en liste de str (.split)
+    with open("OUTILS/wordle_mots_acceptes.txt") as f:
+        liste_mots_acceptes : list = f.read().split("\n")
 
-    mot_secret : str = choice(liste_mot)
+    with open("OUTILS/wordle_mots_choisis.txt") as f:
+        mot_secret : str = choice(f.read().split("\n")) # on choisit un mot aléatoire
+        
+
 
     essais : int = 0
 
-    while not gagne and essais < 6:
-        mot_devine : str = input("> ").upper()
+    while not gagne and essais < essais_max:
+        mot_devine : str = input("> ").lower() # on met en minuscule
 
-        if mot_devine in liste_mot:
+        if mot_devine in liste_mots_acceptes:
             essais = essais + 1
 
             couleurs : str = correction_couleurs(mot_devine, mot_secret)
             afficher_mot(mot_devine, couleurs)
+            print("Essai", essais, "/", essais_max)
+        else:
+            print("mot invalide")
 
         if mot_devine == mot_secret:
             gagne = True
@@ -94,7 +101,7 @@ def afficher_mot(mot : str, couleurs : str) -> None:
     for i in range(len(mot)):
         couleur : str = couleurs[i]
 
-        texte_a_afficher = texte_a_afficher + "\033[" + codes_couleurs[couleur] + mot[i] + "\033[00m"
+        texte_a_afficher = texte_a_afficher + "\033[" + codes_couleurs[couleur] + mot[i].upper() + "\033[00m"
 
     print(texte_a_afficher)
 
@@ -127,15 +134,6 @@ def choix_page(possibilites : tuple):
     return res
     
 
-def est_numerique(string : str) -> bool:
-    res : bool = True
-    for c in string:
-        if c not in ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]:
-            res = False
-    return res
-
-
-
 
 def ajouter_tension(game_state: dict, tension: int) -> bool:
     ### renvoie si la tension est au dessus du max
@@ -147,3 +145,4 @@ def ajouter_tension(game_state: dict, tension: int) -> bool:
         res = True
 
     return res
+

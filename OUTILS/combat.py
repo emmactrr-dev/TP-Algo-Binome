@@ -11,7 +11,7 @@ Pour les utiliser dans une page :
 
 from pickletools import read_unicodestring1
 from OUTILS.divers import prendre_degats
-from random import random, shuffle
+from random import random, shuffle, randint
 
 def combat(game_state: dict, monstre: dict) -> bool:
     """
@@ -89,112 +89,26 @@ def combat_orc(gameState: dict) -> bool:
     return res
 
 
-def creer_paquet():
-    paquet : list = []
-    for v in range(7,15):
-        for c in range(4):
-            paquet.append(v)
-    return paquet
-
-def partie_bataille(game_state: dict):
+def partie_des(game_state : dict) -> bool:
     gagne : bool = False
 
-    paquet : list = creer_paquet()
-    shuffle(paquet)
+    choix : str = ""
+    while choix not in ["1", "2"]:
+        choix = input("1: Pair . 2: Impair. >")
 
-    paquet_joueur1: list = []
-    paquet_joueur2: list = []
+    print("Le gobelet se lève, dedans tu vois les dès. Leur somme...")
 
-    for i in range(len(paquet) // 2):
-        #simule chance
-        carte : int = paquet.pop()
-        p:float = random()
-
-        chance : int = game_state["competences"]["CHANCE"]
-        # Chance = 1 : 0%, Chance = 2 : 12.5%, Chance = 3 : 25%
-        while p <= (0.125 * (chance - 1)) and carte < 11:
-            paquet.insert(0, carte)
-            carte = paquet.pop()
-            p = random()
-        paquet_joueur1.append(carte)
-
-        # lui pas de chance
-
-        paquet_joueur2.append(paquet.pop())
-    
-    i : int = 0
-    while len(paquet_joueur1) > 0 and len(paquet_joueur2) > 0:
-        resultat_tour : tuple = tour_bataille(paquet_joueur1, paquet_joueur2)
-        i = i + 1
-        print(i)
-
-
-        mise : list = resultat_tour[0]
-        gagnant: int = resultat_tour[1]
-        
-        shuffle(mise)
-
-        if gagnant == 1:
-            paquet_joueur1 = mise + paquet_joueur1 
-        else:
-            paquet_joueur2 = mise + paquet_joueur2
-
-        print("")
-
-    if len(paquet_joueur2) == 0: # ennemi perd => joueur gagne
+    if game_state["competences"]["CHANCE"] == 3:
         gagne = True
-
-
-def tour_bataille(paquet1: list, paquet2: list) -> tuple:
-    res: tuple = tuple()
-    gagnant : int = 0
-
-
-    carte1 : int = paquet1.pop()
-
-    carte2 : int = paquet2.pop()
-
-    mise: list = [carte1, carte2]
-
-    if carte1 > carte2: # 1 gagnant
-        gagnant = 1
-    elif carte1 == carte2:
-        if len(paquet1) <= 1:#On élimine si pas assez de cartes pour effectuer la bataille
-            gagnant = 2
-            paquet1.clear()
-            print(paquet1)
-        elif len(paquet2) <= 1:# ^^^^
-            gagnant = 1
-            paquet2.clear()
-            print(paquet2)
-        else: # sinon on pose chacun une carte et ensuite tour additionnel
-            mise.append(paquet1.pop())
-            mise.append(paquet2.pop())
-
-            tour_additionnel: tuple = tour_bataille(paquet1, paquet2)
-            mise = mise + tour_additionnel[0]
-
-            gagnant :int = tour_additionnel[1]
-    else: # 2 gagnant
-        gagnant = 2
-
-    res = (mise,gagnant)
-    return res # ([8,12,11,10], 2)
-
-
-
-def afficher_carte(carte : int) -> None:
-    res : None = None
-    
-    nom_cartes : dict = {11: "Valet", 12: "Dame", 13: "Roi", 14: "As"}
-
-    valeur : str = ""
-    if carte in nom_cartes:
-        valeur = nom_cartes[carte]
+    elif game_state["competences"]["CHANCE"] == 2:
+        gagne = random() >= 0.5 # 50% chance de gagner
     else:
-        valeur = str(carte)
-            
-    print(valeur)
+        gagne = random() >= 0.99
 
-
-    return res
+    # parite: 0 => pair et 1 => impair
+    if gagne:
+        parite : int = int(choix) - 1 # 2 devient 1 et 1 devient 0 : on inverse la parite
+    else:
+        parite : int = int(choix) % 2 # même parité mais 2 devient 0
+    print(randint(1,6)*2 - parite) # on triche pour qu'il soit de la parité qu'on veut (afin que le joueur perde ou gagne)
+    

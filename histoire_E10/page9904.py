@@ -49,7 +49,7 @@ def page9904(game_state: dict) -> int:
             code_joueur = input("> ").upper()
             if code_joueur == "ABANDON":
                 abandon = True
-            elif not est_numerique(code_joueur) or len(code_joueur) > 3:
+            elif not code_joueur.isdigit() or len(code_joueur) > 3:
                 print("Choix Invalide! \n")
             else:
                 if len(code_joueur) < 3:
@@ -64,7 +64,7 @@ def page9904(game_state: dict) -> int:
             res = 9904
         else:
             #ouvre coffre
-            res = 9909
+            res = 9907
     else:
         print("Choix Invalide!")
         res = 9904

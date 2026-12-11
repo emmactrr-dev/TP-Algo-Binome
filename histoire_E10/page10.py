@@ -1,14 +1,29 @@
 ## Porte de la Chance
 
-from OUTILS.combat import partie_bataille
+from OUTILS.combat import partie_des
 def page10(game_state: dict) -> int:
     res : int = -2
 
     print("")
 
-    print("Tu trouves un jeu de cartes, avec un fantôme. (qui ne peut toucher que les cartes)")
+    print("""Tu as confiance en ta chance, tu décides donc d’emprunter la seconde porte. Tu es
+désormais dans un minuscule jardin, qui contient uniquement une table et une
+chaise. La pelouse qui constitue le sol est couverte de fleurs. Il fait nuit, et le lieu est
+éclairé par une petite lampe de bureau. Tu t’assois sur la chaise, et tu remarques
+que sur la table, il y a un jeu de cartes, et celui-ci est distribué équitablement. On
+dirait qu’un jeu se prépare. Brusquement une entité apparaît devant toi, un énorme
+nuage blanc de fumée se trouve devant toi, et bizarrement, celui-ci te parle. “Bonjour
+à toi cher visiteur/chère visiteuse, j’espère que tu es prêt(e) pour cette petite épreuve
+qui t’attend. Je ne suis pas comme les autres occupants de ces lieux, ils ne pensent
+tous qu’à blesser ou même à tuer, mais personnellement je veux tester ta façon
+d’être, pas juste ta force. Pour que tu puisses passer à la suite de ton histoire, il va
+falloir que tu me battes à mon jeu préféré : la bataille. Si jamais tu gagnes, je
+respecterais ta force et je te laisserais partir, car si tu arrives à me prouver que tu es
+suffisamment malin/maligne, je considérerais alors que tu es digne de retrouver ta
+liberté. Mais par contre si tu perds, ne t’attends pas à ressortir d’ici intact.
+Commençons alors cette partie ;)""")
 
-    jeu_gagne : bool = partie_bataille(game_state)
+    jeu_gagne : bool = partie_des(game_state)
 
     if jeu_gagne:
         res = 12

@@ -7,9 +7,12 @@ def menu() -> dict:
     print("Quel est ton nom?")
     nom : str = input("> ")
     
-    
-    print("Tu as trois compétences: Force, Intelligence et Chance.")
-    print("Tu dois choisir une compétence HAUTE, MOYENNE et BASSE.")
+    print("""Tu vas devoir choisir parmi 3 compétences, celle que tu veux maîtriser le plus, la
+compétence haute, celle dont tu veux les bases, la compétence moyenne, et enfin la
+dernière, la compétence basse, c’est-à-dire celle qui te réussit le moins.
+Les 3 compétences sont : la chance, l’intelligence et la force. Ton choix de
+compétence va directement influencer ton histoire, et les potentiels choix et items
+que tu pourras trouver.""")
 
     competences : dict = {}
 
@@ -48,7 +51,7 @@ def menu() -> dict:
     game_state = {
         "nom" : nom, 
         "pv" : 10,
-        "defense" : 1,
+        "defense" : 0,
         "attaque" : 2 * competences["FORCE"],
         "competences" : competences,
         "tension" : 0,
@@ -61,15 +64,13 @@ def menu() -> dict:
 
 def choix_competence(niveau_competence : str, competences : dict) -> int:
     res : int = -1
-    print(competences)
-    reponse_acceptee : bool = False
-    while not reponse_acceptee:
+    while res == -1:
         print("Quelle est ta compétence", niveau_competence)
         print("0 - FORCE . 1 - INTELLIGENCE . 2 - CHANCE")
-        res = int(input("> "))
+        choix : str = input("> ")
 
-        if res in [0,1,2] and liste_competences[res] not in competences:
-            reponse_acceptee = True
+        if choix.isdigit() and int(choix) in [0,1,2] and liste_competences[int(choix)] not in competences:
+            res = int(choix)
         else:
             print("Réponse Invalide!")
             print("")

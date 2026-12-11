@@ -5,7 +5,23 @@ from OUTILS.combat import combat
 def page9(game_state: dict) -> int:
     res : int = -2
 
-    print("")
+    print("""Tu as confiance en ta force, tu décides donc d’emprunter la première porte. Tu es
+désormais dans une énorme salle, qui ressemble à une arène de combat de
+gladiateurs. Les gradins sont vides, et l’arène aussi d’ailleurs, il semble que tu sois
+seul(e). Tu t’avances alors jusqu’au milieu de cette arène, tu restes stoïque, tu restes
+là à observer les alentours. L’immensité de ce lieu te fait te sentir mal, tu te sens
+moins confiant(e) qu’auparavant. Tu prends une grande respiration, et tu essayes de
+prendre sur toi, ce n’est pas le moment de douter. Au même moment, tu entends un
+gros bruit provenant de ta droite. Tu te tournes machinalement pour faire face à la
+provenance de la source du bruit, il semble que tu n’es pas seul(e) finalement.
+Devant toi apparaît un Ghast, un monstre hostile, géant, blanc, qui possède neuf
+tentacules. Tu avais déjà entendu parler de cette entité, mais tu étais persuadé(e)
+qu’elle n’existait pas, tu es choqué(e). Le géant t’observe, peu surpris de ta
+présence. “Ah enfin de la compagnie, ça fait des années que personne n’est jamais
+passé par ici, je commençais à sérieusement m’ennuyer...”. Tu ne réponds rien, il
+continue. “Je suis le Big J, et tout ce dont tu as besoin de savoir c’est que tu n’as
+pas d’autre choix que de me tuer si tu espères sortir d’ici, et sache que personne ne
+m’a jamais vaincu”.""")
     ascii_jose()
 
     combat_gagne : bool = combat(game_state, {"nom":"José", "pv":20, "defense":1, "attaque":4, "mult attaque puissante" : 2, "chance attaque puissante": .5})
