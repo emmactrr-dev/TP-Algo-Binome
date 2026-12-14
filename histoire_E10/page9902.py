@@ -5,13 +5,14 @@ def page9902(game_state: dict) -> int:
     print("")
     print("///") 
     # DEVANT LE JOUEUR SE TROUVE UN COULOIR, AU MILIEU DUQUEL SE TROUVE UN LARGE TROU QUI FAIT LA LARGEUR ENTIERE DU COULOIR, LE TROU A L'AIR SANS FIN
+    # IL EST BEAUCOUP PLUS LONG QUE LE RAVIN DE SERPENT
     # AU DESSUS DU TROU, UNE LAMPE QUI PEND DU PLAFOND, QUI ILLUMINE SON DÉBUT SANS MONTRER SA FIN
     # LE JOUEUR DOIT PASSER DE L'AUTRE COTE
     # FORCE: TU FAIS TARZAN AVEC LA LAMPE
     # FORCE 2 : TU ESSAYES DE SAUTER ENCORE (impossible)
-    # CHANCE: XXX 
+    # CHANCE: XXX (Tu te laisses tomber?)
     # INTELLIGENCE: RIEN [TU REPARS EN ARRIERE ET TU VAS CHERCHER LE XXX QUI TE LAISSE PASSER] 
-    # (PEUT ETRE DIRE AU JOUEUR "tu sens qu'il serait prudent d'aller chercher un outil)")
+    # (PEUT ETRE DIRE AU JOUEUR "tu sens qu'il serait prudent d'aller chercher un outil) si intelligence haute")
 
     pages_adjacentes : dict = {"1": 9910, "2": 9911, "3": 9912, "4": 9901}
 
@@ -24,6 +25,8 @@ def page9902(game_state: dict) -> int:
         print("2: Tu essayes de sauter.")
     print("3: [CHANCE]")
     print("4: Tu repars en arrière.")
+
+
     choix: str = input("> ").upper()
 
     if choix in pages_adjacentes:

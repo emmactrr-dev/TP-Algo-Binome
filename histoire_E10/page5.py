@@ -4,17 +4,22 @@ def page5(game_state: dict) -> int: ## BOSS DE FIN
     print("")
 
 
-    if "épée" in game_state["inventaire"] or "arc" in game_state["inventaire"] or "baguette" in game_state["inventaire"]:
-        # t'as l'arme tu peux gagner
-        print("///") # TODO
-    else:
-        # t'es une merde
-        print("Tu tombes dans une pièce lugubre et froide, tu ne vois rien à causes de la pénombre. Quand soudainement..")
-        print("Une torche s'allume, et tu vois un vampire devant toi, confus.")
-        print("'T'es pas censé déjà être là.'")
-        #####
+    print("""Tu prends le temps d’observer les alentours. A travers les fenêtres, tu vois
+l’extérieur, il fait clair et il y a du soleil, mais autour de ce grand donjon dont tu es
 
-        res = -1
+maintenu prisonnier, rien. Uniquement de grandes falaises couvertes d’herbe, tu
+prends soudain conscience de ta solitude.
+Tu suggères d’en casser une et d’essayer de sortir dehors, mais lorsque tu
+t’approche de l’une d’elles, tu réalises que tu te trouves BEAUCOUP trop loin du sol,
+et que si tu sautes, c’est la mort assurée.""")
+
+    choix : str = input("Sauter? > [Y/N]").upper()
+
+    if choix == "Y":
+        res = 22
+
+    elif choix == "N":
+        res = 23
 
     return res
 

@@ -20,6 +20,7 @@ de passer par là pour espérer te sortir de cet endroit. Que décides-tu de fai
         res = 13
         
     elif choix == "2":
+        game_state["a sauté pdt piece 2"]
         res = 14
 
     elif choix == "3":

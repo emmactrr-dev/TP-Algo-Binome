@@ -18,12 +18,12 @@ poids, elle risque aussi de potentiellement te ralentir dans ton périple.""")
 plus en confiance face aux potentielles épreuves qui t’attendent.""")
         print("DEF :", game_state["defense"], "->", game_state["defense"] + 2)
         game_state["defense"] = game_state["defense"] + 2
-        res = 2300
+        res = 5
     elif choix == 2:
         print("""Tu prends l’armure dans tes mains, cependant, tu es persuadée
 qu’elle ne se sera en aucun cas bénéfique, tu décides alors de la reposer là où elle
 était.""")
-        res = 2300
+        res = 5
     else:
         print("Choix invalide!")
         res = 3
