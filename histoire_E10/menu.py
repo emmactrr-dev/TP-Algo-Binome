@@ -56,6 +56,7 @@ que tu pourras trouver.""")
         "competences" : competences,
         "tension" : 0,
         "inventaire" : [],
+        "choix_fin_cellule" : [],
 
         "piece 2 cherchée" : False
     }

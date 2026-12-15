@@ -11,7 +11,7 @@ def page9902(game_state: dict) -> int:
     # FORCE: TU FAIS TARZAN AVEC LA LAMPE
     # FORCE 2 : TU ESSAYES DE SAUTER ENCORE (impossible)
     # CHANCE: XXX (Tu te laisses tomber?)
-    # INTELLIGENCE: RIEN [TU REPARS EN ARRIERE ET TU VAS CHERCHER LE XXX QUI TE LAISSE PASSER] 
+    # INTELLIGENCE: RIEN [TU REPARS EN ARRIERE ET TU VAS CHERCHER LA PLANCHE QUI TE LAISSE PASSER] 
     # (PEUT ETRE DIRE AU JOUEUR "tu sens qu'il serait prudent d'aller chercher un outil) si intelligence haute")
 
     pages_adjacentes : dict = {"1": 9910, "2": 9911, "3": 9912, "4": 9901}

@@ -10,12 +10,8 @@ def page9907(game_state: dict) -> int:
     print("Une pelle!")
     game_state["inventaire"].append("pelle")
 
-    p : int = choice([1,2])
-    if p == 1:
-        print("La wig du J.!")
-        game_state["inventaire"].append("wig du J")
-    else:
-        print("///")
+    print("La wig du J.!")
+    game_state["inventaire"].append("wig du J")
 
 
 
