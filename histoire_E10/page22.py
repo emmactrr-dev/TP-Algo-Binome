@@ -9,3 +9,5 @@ tu retournes alors à la salle qui contient le ravin. Grâce à ton armure, tu t
 ravin sans problème, tu peux alors continuer ton aventure.""")
 
     res = 2300
+
+    return res

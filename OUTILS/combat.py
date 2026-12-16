@@ -89,6 +89,7 @@ def combat_orc(gameState: dict) -> bool:
     return res
 
 
+# On simule une partie de dé, mais on triche par rapport à la chance du joueur
 def partie_des(game_state : dict) -> bool:
     gagne : bool = False
 

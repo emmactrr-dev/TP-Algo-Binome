@@ -1,4 +1,3 @@
-from OUTILS.divers import ajouter_tension
 def page2301(game_state: dict) -> int:
     res : int = -2
 
@@ -12,9 +11,12 @@ pièce. Que préfères-tu faire ?""")
     
     choix : str = input("1. Continuer . 2. Chercher . 3. Repartir en arrière")
     if choix == "1":
-        res = 2304
+        print("""Tu décides d’aller ouvrir la porte pour voir sur quoi elle débouche. Tu
+t'avances, tu tournes la poignée, la porte n’est pas verrouillée. Cependant lorsque tu
+ouvres la porte, tu te retrouves nez à nez avec un mur de briques. Cette issue est
+condamnée, tu n’as donc pas d’autres choix que de faire demi-tour.""")
+        res = 2301
     elif choix == "2" and not game_state["a cherché piece 2301"]:
-        ajouter_tension(game_state, 3)
         res = 23015
     elif choix == "3":
         print("""Tu sens que tu n’es pas à l’aise ici, ton stress augmente

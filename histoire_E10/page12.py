@@ -10,4 +10,9 @@ trouver la sortie. Tu entres, il n’y a aucun bouton, seulement un vieux miroir
 fait face. La porte de l’ascenseur se referme aussitôt, et il monte. Tu restes
 longtemps dans la boîte métallique, et quand tu peux enfin sortir, tu n’as aucune idée
 d'où tu es mais tu es sûr(e) d’être au sommet du donjon.""")
+
+    print("""Tu sors de l’ascenseur, et tu arrives maintenant dans une grande pièce entièrement
+jaune, qui te rappelle bizarrement les backrooms. Cette idée te met mal à l’aise. Tu
+t’avances un peu, il n’y a rien. La couleur jaune avec l’élairage jaune de la pièce te
+stresse.""")
     return 9901

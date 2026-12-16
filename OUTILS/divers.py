@@ -2,6 +2,16 @@ from random import random
 from random import choice
 
 def prendre_degats(etat : dict, degats : int, afficher: bool = True) -> int:
+    """
+    Paramètres >> 
+        etat: dict, c'est game_state
+        degats: int, les degats a infliger
+        afficher: bool, si on affiche les dégâts
+    Renvoie >> 
+        degats_pris: int, les degats réellement pris (avec soustraction de la defense)
+
+    """
+
     degats_pris : int = max(degats - etat["defense"], 0) # On évite les dégâts négatifs
     
     if afficher:
@@ -118,31 +128,3 @@ def afficher_page_backrooms(pieces_adjacentes: dict) -> None:
         print(mot_directions[direction], "(" + direction + ")")
 
     return res
-
-
-def choix_page(possibilites : tuple):
-    res : int = -2
-
-    r : float = random() ## r entre 0 et 1 aléatoire
-    somme_probas : float = 0 
-    for possibilite in possibilites:
-        somme_probas = somme_probas + possibilite[1]
-        if r <= somme_probas and res == -2: ## on évite de changer plusieurs fois la valeur
-            res = possibilite[0]
-
-
-    return res
-    
-
-
-def ajouter_tension(game_state: dict, tension: int) -> bool:
-    ### renvoie si la tension est au dessus du max
-    res : bool = False
-    game_state["tension"] += tension
-    print("TENSION:", game_state["tensions"])
-
-    if tension > 10:
-        res = True
-
-    return res
-

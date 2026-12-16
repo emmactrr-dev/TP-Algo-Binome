@@ -3,13 +3,6 @@ def page9911(game_state: dict) -> int:
     
     print("")
 
-    print("""Tu ne sais pas vraiment quoi faire, et tu ne veux pas faire demi-tour, tu as pris trop
-
-de temps à arriver ici, ça serait vraiment dommage. Tu essayes donc de sauter au-
-dessus du trou, avec un peu de chance ça peut fonctionner. Tu prends de l’élan, tu
-
-cours, tu sautes, mais c’est un flop, tu es littéralement aspiré par le trou, donc tu
-tombes.""")
 
     print("""La chute est GIGA longue, tu as le temps d’angoisser, de pleurer pour ta vie, d’être
 dégouté(e) d’avoir fait ce choix un peu bête, d'appréhender ta prochaine épreuve, et

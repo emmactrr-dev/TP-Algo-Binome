@@ -1,4 +1,3 @@
-from OUTILS.divers import ajouter_tension
 def page2300(game_state : dict) -> int: # début chasse
     res : int = -2
 
@@ -27,25 +26,21 @@ Ou décides-tu d’aller ?""")
         print("""Tu préfères continuer sur ta lancée, et tu suis le chemin formé
 par le couloir. Tu sens tout de même que tu es stressé, mais ce sentiment se dissipe
 au fur et à mesure que tu t’éloignes dans le couloir.""")
-        ajouter_tension(game_state, -1)
         res = 2303
     elif choix == "GAUCHE":
         print("""Tu décides d’ignorer le bruit que tu viens d’entendre et tu pars
 donc à ta gauche. Tu entres dans une nouvelle pièce, qui ressemble à une vieille
 salle de bain, plutôt sale. Tu te sens toujours aussi mal à l’aise, sans savoir
 pourquoi.""")
-        ajouter_tension(game_state, 1) 
         res = 2301
     elif choix == "DROITE":
         print("""Tu choisis d’aller vers la source du bruit, et tu passes donc la
 porte qui est à ta droite. Tu entres alors dans une énorme pièce sombre, L’air sentait
 le bois humide et la poussière. Tu sens ta tension et ta peur augmenter
 irrationnellement.""")
-        ajouter_tension(game_state, 4)
         res = 2302
     else:
         print("Choix invalide!")
-        ajouter_tension(game_state, 1)
         res = 2300
     return res
 
