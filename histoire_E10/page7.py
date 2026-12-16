@@ -19,6 +19,7 @@ conserver, elle pourra toujours t’être utile.""")
     
     print("La dague est ajoutée à ton inventaire.")
     game_state["inventaire"].append("dague")
+    game_state["bonus degats"] = max(game_state["bonus degats"], 2)
     game_state["piece 2 cherchée"] = True
 
     intelligence : int = game_state["competences"]["INTELLIGENCE"]

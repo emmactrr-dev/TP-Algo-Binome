@@ -1,0 +1,9 @@
+from OUTILS.combat import combat
+def page9921(game_state: dict) -> int:
+    res : int = -2
+
+    print("Tu dois aller de l’autre côté voir ce qui s’y cache. Tu avances sur le pont, tu n’es pas rassuré(e) car celui-ci peut clairement lâcher à tout moment. Tu arrives enfin sain(e) et sauf/ve au bout du chemin, et tu peux enfin discerner l’entité que tu avais vu juste avant. La voix humaine s'éteint brusquement, remplacée par un raclement de griffes sur le sol. Dans l’ombre se dresse une bête quadrupède d’un rouge vif écorché, à la peau translucide et dépourvu d’yeux. Sa tête allongée s’ouvre sur une mâchoire remplie de crocs acérés, prête à bondir au moindre bruit. Tu as fais trop de bruit lorsque tu te déplaçais sur le pont, tu ne peux donc pas fuir. Tu vas te battre avec le monstre, et tu dois le vaincre si tu souhaite retrouver ta liberté.")
+
+    combat_gagne: bool = combat(game_state, {"nom": " SCP-939", "pv": 25, "def": 0, "force": 2, TODO})
+    
+    return res

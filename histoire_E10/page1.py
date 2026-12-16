@@ -4,6 +4,7 @@ from ASCII.ascii_porte import ascii_porte
 
 def page1(game_state: dict) -> int:
     res : int = -2
+    return 2310
 
     print("")
 

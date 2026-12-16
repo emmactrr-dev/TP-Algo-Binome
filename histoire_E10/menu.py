@@ -53,6 +53,7 @@ que tu pourras trouver.""")
         "pv" : 10,
         "defense" : 0,
         "attaque" : 2 * competences["FORCE"],
+        "degats_bonus" : 0,
         "competences" : competences,
         "tension" : 0,
         "inventaire" : [],
