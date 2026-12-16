@@ -7,7 +7,7 @@ peu de chance ça peut fonctionner. Tu prends de l’élan, tu cours, tu sautes,
 agrippes le fil, et tu te laisses emmener de l’autre côté du trou. Tu sens que le fil est
 fragile, et tu as donc peur qu’il te lâche d’un coup""")
 
-    if game_state["competences"]["FORCE"]:
+    if game_state["competences"]["FORCE"] == 3:
         print("""Tu arrives sain(e) et sauf/ve de l’autre côté du tunnel. Ton plan a
 marché, tu peux donc poursuivre ton chemin.""")
         res = 9916
@@ -17,4 +17,4 @@ réussi à agripper au fil assez longtemps, tu t’es fait(e) aspiré(e) par le 
 possibilité de t’en sortir.""")
         res = 9911
 
-    return
+    return res

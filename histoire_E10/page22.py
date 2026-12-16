@@ -14,8 +14,16 @@ ravin sans problème, tu peux alors continuer ton aventure.""")
 
     choix : str = input("> ")
     if choix == "1":
+        print("""Tu poursuis ton chemin, tu traverses la pièce vitrée, et tu passes la porte de sortie.
+Tu fais désormais face à des escaliers tournants, et tu n’as pas d’autres choix que
+de monter. Tu montes un nombre incalculable de marches, et une fois arrivé(e) en
+haut de ces escaliers, tu n’as pas d'autre choix que de t’arrêter un peu au vu de ta
+fatigue. Tu te retrouves encore une fois devant une porte, et tu décides de prendre
+appui contre celle-ci, avant de poursuivre ta mission. Lorsque tu ouvres la porte, tu
+entres dans un couloir plutôt creepy : très sombre, froid, et avec des flaques d’eau
+au sol. Tu sens ta tension augmenter en étant ici. """)
         res = 2300
-    elif choix == "":
+    elif choix == "2":
         res = 12
     else:
         print("Choix Invalide!")

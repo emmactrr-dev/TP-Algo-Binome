@@ -16,7 +16,7 @@ quelqu’un te surveillait, cette personne a dû remarquer que tu t’étais sau
 n’as donc pas le temps, ni même l’énergie, d’explorer les trois espaces qui se
 trouvent derrière chaque porte. Tu dois te décider, que choisis-tu ?""")
 
-    print("1 - Force . 2 - Chance . 3 - Intelligence")
+    print("1 - Force . 2 - Chance . 3 - Intelligence . 4 - Tu prends la torche")
 
     choix: str = input("> ")
 

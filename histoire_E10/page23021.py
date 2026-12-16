@@ -1,6 +1,8 @@
 def page23021(game_state: dict) -> int: # piece 2302 allumée
     res : int = -2
 
+    print("")
+    
     print("""Tu appuies sur le bouton de ta lampe pour allumer la pièce, et face à toi se trouve
 une entité encore inconnue jusque-là. Une sorte de dinosaure sur deux pattes, qui te
 semble immense, et cela te fait paniquer, tu ne sais pas quoi faire, tu es tétanisé(e).

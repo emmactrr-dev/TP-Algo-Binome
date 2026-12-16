@@ -10,6 +10,6 @@ très attention en avançant sur celle-ci, sous peine de tomber directement dans
 vide. Miracle, tu as réussi à traverser le vide grâce à la planche, tu peux donc
 continuer la suite de ton périple""")
 
-    res = 99016
+    res = 9916
 
     return res

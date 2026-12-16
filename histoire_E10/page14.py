@@ -2,6 +2,7 @@ def page14(game_state: dict) -> int:
     res : int = -2
 
     chance : int = game_state["competences"]["CHANCE"]
+    force : int = game_state["competences"]["FORCE"]
     if force == 3:
         res = 15
 

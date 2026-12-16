@@ -6,7 +6,7 @@ def page7(game_state : dict) -> int:
     print("""Malgré ta panique vis-à-vis des serpents, tu
 prends le temps d’observer les alentours en espérant trouver quelque chose qui
 pourrait t’aider. """)
-
+    print("")
     print("""Tu te faufiles sans trop de difficulté dans la trappe, et elle te
 conduit directement dans une nouvelle pièce, qui ressemble étrangement à un
 bureau abandonné. La salle est poussiéreuse et n’est pas complètement vide,
@@ -15,11 +15,11 @@ fouiller un peu, dans l’espoir de trouver un objet qui pourrait t’aider face
 serpents. Après avoir observé longuement chaque recoin de cette pièce, tu trouves
 une dague, qui était cachée dans un des murs de la pièce, et tu décides de la
 conserver, elle pourra toujours t’être utile.""")
-
+    print("")
     
     print("La dague est ajoutée à ton inventaire.")
     game_state["inventaire"].append("dague")
-    game_state["bonus degats"] = max(game_state["bonus degats"], 2)
+    game_state["degats bonus"] = max(game_state["degats bonus"], 2)
     game_state["piece 2 cherchée"] = True
 
     intelligence : int = game_state["competences"]["INTELLIGENCE"]

@@ -18,6 +18,7 @@ poids, elle risque aussi de potentiellement te ralentir dans ton périple.""")
 plus en confiance face aux potentielles épreuves qui t’attendent.""")
         print("DEF :", game_state["defense"], "->", game_state["defense"] + 2)
         game_state["defense"] = game_state["defense"] + 2
+        game_state["inventaire"].append("armure")
         res = 5
     elif choix == 2:
         print("""Tu prends l’armure dans tes mains, cependant, tu es persuadée

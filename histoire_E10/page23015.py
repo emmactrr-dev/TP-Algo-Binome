@@ -1,7 +1,9 @@
 def page23015(game_state: dict) -> int:
     res : int = -2
 
-    game_state["a cherché piece 2301"] = True
+    print("")
+    
+    game_state["piece 2301 cherchee"] = True
 
     print("")
 
@@ -21,10 +23,13 @@ effacée, et de vieux objets abimés, tu passes à la rangée et gauche. Très v
 obtiens """ + objet_trouve + """.
 Que choisis-tu de faire maintenant : retourner dans le couloir ou suivre le chemin
 donné par la nouvelle porte ?""")
-    # on sait que force = 3: il reste soit INTELLIGENCE soit CHANCE pour être à 2
-    if game_state["competences"]["INTELLIGENCE"] == 2:
+
+    # si intelligence est HAUTE (utilisée pour venir ici par le passage secret) on donne la lampe torche, sinon le poulet
+    if game_state["competences"]["INTELLIGENCE"] == 3:
         game_state["inventaire"].append("lampe torche")
     else:
         game_state["inventaire"].append("poulet")
     
     res = 2301
+
+    return res

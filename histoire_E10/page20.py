@@ -1,3 +1,4 @@
+from OUTILS.divers import prendre_degats
 def page20(game_state: dict) -> int:
     res : int = -2
     

@@ -27,7 +27,8 @@ perds, ne t’attends pas à ressortir d’ici intact. Commençons alors cette p
     if jeu_gagne:
         res = 12
     else:
-        print("tu te fais posséder et tu repars dans le ravin de serpents")
+        print("")
+        print("Tu te sens te faire posséder et ton corps marche sans ton contrôle, jusqu'au ravin de serpent, ou tu meurs.")
         res = -1
 
     return res

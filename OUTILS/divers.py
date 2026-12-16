@@ -39,7 +39,8 @@ def wordle(game_state: dict, essais_max : int) -> bool:
     while not gagne and essais < essais_max:
         mot_devine : str = input("> ").lower() # on met en minuscule
 
-        if mot_devine in liste_mots_acceptes:
+# les listes sont trop grandes, donc pour être sûr qu'il n'y ai pas un mot qui peut être choisi sans etre dans les mots acceptes
+        if mot_devine in liste_mots_acceptes or mot_devine == mot_secret: 
             essais = essais + 1
 
             couleurs : str = correction_couleurs(mot_devine, mot_secret)

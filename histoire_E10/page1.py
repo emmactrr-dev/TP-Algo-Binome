@@ -4,7 +4,6 @@ from ASCII.ascii_porte import ascii_porte
 
 def page1(game_state: dict) -> int:
     res : int = -2
-    return 2310
 
     print("")
 
@@ -34,21 +33,24 @@ Ton objectif principal est de sortir d’ici vivant(e), et tu dois y arriver à 
     
 
     if choix == "1":
-        print("""Elle était déjà ouverte, tu n’avais pas besoin d’utiliser le peu d’énergie
+        print("""
+        Elle était déjà ouverte, tu n’avais pas besoin d’utiliser le peu d’énergie
 qui te reste pour faire ce choix, n’oublie pas que n’est que le début. Cette décision
 t’as fait prendre un point de dégât, fais attention à toi la prochaine fois. Malgré tout,
 tu peux sortir de cette pièce.""")
         prendre_degats(game_state, 1)
         res = 2
     elif choix == "2":
-        print("""Tu récupères la pièce de métal que tu avais vu auparavant sur le sol.
+        print("""
+        Tu récupères la pièce de métal que tu avais vu auparavant sur le sol.
 Tu t’approches de la porte, et tu espères que la porte va s’ouvrir. Tu attrapes la
 poignée de la porte, en forçant un peu sur celle-ci, et tu réalises qu’elle était déjà
 ouverte, donc tu as forcé pour rien. Plus de peur que de mal, tu peux sortir de cette
 pièce.""")
         res = 2
     elif choix == "3" and game_state["competences"]["INTELLIGENCE"] == 3:
-        print("""Tu observes la porte longuement, et tu réalises que celle-ci est
+        print("""
+        Tu observes la porte longuement, et tu réalises que celle-ci est
 légèrement entrouverte. Tu penses d’abord essayer de simplement ouvrir la porte, et
 si cette tâche s’avère plus compliquée que prévu, tu es persuadé(e) que forcer sur la
 porte suffit pour l’ouvrir. Tu arrives devant la porte, tu tournes la poignée, et tu peux

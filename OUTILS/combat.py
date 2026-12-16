@@ -7,9 +7,6 @@ une information (ici True / False) et c'est la page qui choisit la suite.
 Pour les utiliser dans une page :
     from OUTILS.combat import combat_dragon
 """
-
-
-from pickletools import read_unicodestring1
 from OUTILS.divers import prendre_degats
 from random import random, shuffle, randint
 
@@ -17,24 +14,25 @@ def combat(game_state: dict, monstre: dict) -> bool:
     """
     Combat générique entre le héros et un monstre.
 
-    gameState : le dictionnaire du jeu (contient "pv" et "force" du héros)
-    monstre   : un dictionnaire avec les clés "nom", "pv" et "force"
+    game_state : le dictionnaire du jeu
+    monstre   : un dictionnaire avec les clés "nom", "pv" et "attaque", "chance attaque puissante", "mult attaque puissante" 
 
     Retourne True si le héros gagne, False s'il perd.
     Les points de vie du héros perdus pendant le combat sont retirés
-    de gameState["vie"].
+    de gameState["pv"].
     """
     res: bool = False
 
     recharge_atk_puissante : int = 0
+    degats_attaque_joueur : int = game_state["attaque"] + game_state["degats bonus"]
 
     while game_state["pv"] > 0 and monstre["pv"] > 0:
-        print("PV", game_state["nom"], ":", game_state["pv"], "| PV", monstre["nom"], ":", monstre["pv"])
+        print("PV", game_state["nom"], ":", game_state["pv"], "| PV", monstre["nom"], ":", monstre["pv"]) # on affiche la vie des deux
 
-        mult_attaque_monstre : bool = 1
+        degats_attaque_monstre : bool = monstre["attaque"]
         if random() <= monstre["chance attaque puissante"]:
-            print(monstre["nom"], "va te niquer ta race")
-            attaque_puissante = monstre["mult attaque puissante"]
+            print(monstre["nom"], "semble préparer une grosse attaque")
+            degats_attaque_monstre = int(degats_attaque_monstre * monstre["mult attaque puissante"])
 
 
         print("1- Attaque puissante (Dispo dans ", recharge_atk_puissante," tours) . 2- Attaque normale . 3- Defense")
@@ -43,23 +41,23 @@ def combat(game_state: dict, monstre: dict) -> bool:
 
         if choix == "1" and recharge_atk_puissante == 0:
             print("Grosse attaque")
-            print("Dégâts:", prendre_degats(monstre, int(1.5*game_state["attaque"]), False))
-            recharge_atk_puissante = 2
+            print("Dégâts:", prendre_degats(monstre, int(2*degats_attaque_joueur), False))
+            recharge_atk_puissante = 2 # on ne peut plus utiliser l'attaque avant 2 tours
 
             print(monstre["nom"], "t'attaque")
-            print("Dégâts:", prendre_degats(game_state, monstre["attaque"]*mult_attaque_monstre, False))
+            print("Dégâts:", prendre_degats(game_state, degats_attaque_monstre, False))
         elif choix == "2":
-            print("Tu attaques le dragon!")
-            print("Dégâts:", prendre_degats(monstre, game_state["attaque"], False))
+            print("Tu attaques!")
+            print("Dégâts:", prendre_degats(monstre, degats_attaque_joueur, False))
             
             print(monstre["nom"], "t'attaque")
-            print("Dégâts:", prendre_degats(game_state, monstre["attaque"]*mult_attaque_monstre, False))
+            print("Dégâts:", prendre_degats(game_state, degats_attaque_monstre, False))
         elif choix == "3":
-            print("Tu bloques le coup du dragon!")
+            print("Tu bloques le coup de", monstre["nom"], "!")
         
             print(monstre["nom"], "t'attaque")
-            print("Dégâts:", prendre_degats(game_state, monstre["attaque"]*mult_attaque_monstre - game_state["defense"], False))
-            # On "double" la défense en l'enlevant 2 fois aux dégats du monstre
+            print("Dégâts:", prendre_degats(game_state, degats_attaque_monstre // 2, False))
+            # On "double" la défense en le divisant par 2
         else:
             print("Choix invalide!")
             recharge_atk_puissante = recharge_atk_puissante + 1 # éviter la recharge quand le choix est invalide
@@ -68,9 +66,7 @@ def combat(game_state: dict, monstre: dict) -> bool:
 
         print("")
 
-
     res = game_state["pv"] > 0
-
 
     return res
 
@@ -112,4 +108,6 @@ def partie_des(game_state : dict) -> bool:
     else:
         parite : int = int(choix) % 2 # même parité mais 2 devient 0
     print(randint(1,6)*2 - parite) # on triche pour qu'il soit de la parité qu'on veut (afin que le joueur perde ou gagne)
+
+    return gagne
     

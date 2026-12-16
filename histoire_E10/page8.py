@@ -11,6 +11,6 @@ en t'approchant, tu peux voir qu’elle est entrouverte. Tu passes ta main sous 
 pour essayer de l’ouvrir en grand, et tu y arrives. Tu passes alors par la fenêtre, tu
 n’as pas vraiment le choix, si tu veux espérer te sortir de ce manoir.""")
 
-    res = 2302
+    res = 2301
 
     return res

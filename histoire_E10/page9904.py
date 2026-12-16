@@ -1,5 +1,3 @@
-from OUTILS.divers import est_numerique
-from ast import ClassDef
 from OUTILS.divers import prendre_degats
 from time import sleep
 def page9904(game_state: dict) -> int:
@@ -13,12 +11,6 @@ def page9904(game_state: dict) -> int:
 
     print("""Tu vérifies s’il n’y a pas d’autres potentielles menaces dans la pièce, mais rien. Tu observes alors la chambre dans laquelle tu te trouves""" + texte_combat +""". Devant le lit, tu peux voir un coffre en bois, avec une petite chaîne qui l’entoure. Tu t’avances vers celui-ci dans l’espoir de trouver de l’aide, cependant il est fermé. Comment veux-tu agir ?""")
 
-    
-    for i in range(10):
-        sleep(0.4)
-        print(". \n")
-    print("Il est fermé.")
-
     print("Comment l'ouvres-tu?")
     if "dague" in game_state["inventaire"]:
         print("'DAGUE': Tu utilises la dague pour le crocheter.")
@@ -26,7 +18,7 @@ def page9904(game_state: dict) -> int:
         print("'TORCHE': Tu utilises la torche pour le brûler.") 
 
     print("1: T'essayes de casser la serrure avec ta force . 2: Tu essayes de trouver le digicode")
-    choix : str = input("> ")
+    choix : str = input("> ").upper()
 
 
     if choix == "1":
@@ -73,17 +65,17 @@ def page9904(game_state: dict) -> int:
             #ouvre coffre
             res = 9907
     elif choix == "DAGUE" and "dague" in game_state["inventaire"]:
-        if game_state["a battue colorman"]: # si le joueur s'est battu, on ajoute un petit texte décrivant sa dague
+        if game_state["a battu colorman"]: # si le joueur s'est battu, on ajoute un petit texte décrivant sa dague
             texte_combat: str = ", un peu abimée par le combat, mais toujours fonctionnelle,"
         else:
             texte_combat: str = ""
         print("""Tu sors ta dague """+ texte_combat + """pour casser la chaîne du coffre.""")
-        res = 9909
+        res = 9907
     elif choix == "TORCHE" and "torche" in game_state["inventaire"]:
         print("""Tu essayes d’utiliser ta torche pour ouvrir le coffre, mais étant en
 bois, le coffre commence à prendre feu. Heureusement, le contenu du coffre est
 resté quasiment intact.""")
-        res = 9909
+        res = 9907
     else: 
         print("Choix Invalide!")
         res = 9904

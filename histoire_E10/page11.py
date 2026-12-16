@@ -19,7 +19,7 @@ obéis machinalement à la voix, et tu pars t’asseoir. Le vidéoprojecteur se 
 marche, et tu attends. Tu te sens mal à l’aise, et toute cette technologie te perturbe.
 Un mot s’affiche sur l’écran : “WORDLE”. La voix se remet à parler : “Voici votre
 nouvelle épreuve, elle s’inspire fortement du jeu Wordle, votre objectif est simple : tu
-as""", essais_max,"""essais pour trouver un mot de cinq lettres, et vous aurez des indications pour
+as""", essais_max, """essais pour trouver un mot de cinq lettres, et vous aurez des indications pour
 vous aider. Si une lettre est rouge c’est qu’elle n’est pas dans le mot cherché, si une
 lettre est orange, c’est qu’elle est contenue dans le mot, mais qu’elle n’est pas à la
 bonne place, et enfin si la lettre est verte, c’est qu’elle est contenue dans le mot et

@@ -24,10 +24,10 @@ pas d’autre choix que de me tuer si tu espères sortir d’ici, et sache que p
 m’a jamais vaincu”.""")
     ascii_jose()
 
-    combat_gagne : bool = combat(game_state, {"nom":"José", "pv":20, "defense":1, "attaque":4, "mult attaque puissante" : 2, "chance attaque puissante": .5})
+    combat_gagne : bool = combat(game_state, {"nom":"Le J", "pv":20, "defense":0, "attaque":3, "mult attaque puissante" : 1.5, "chance attaque puissante": .5})
 
     if combat_gagne:
-        print("Bv")
+        print("Tu terrasses enfin le J")
         res = 12
     else:
         print("T'es mort, fallait faire des meilleurs choix gamin")

@@ -50,16 +50,20 @@ que tu pourras trouver.""")
 
     game_state = {
         "nom" : nom, 
-        "pv" : 10,
+        "pv" : 20,
         "defense" : 0,
         "attaque" : 2 * competences["FORCE"],
-        "degats_bonus" : 0,
+        "degats bonus" : 0,
         "competences" : competences,
-        "tension" : 0,
+        
         "inventaire" : [],
         "choix_fin_cellule" : [],
-
-        "piece 2 cherchée" : False
+        "a saute pdt piece 2": False,
+        "piece 2301 cherchee" : False,
+        "piece 2 cherchée" : False,
+        "carte" : False,
+        "a battu colorman": False,
+        "coffre ouvert" : False,
     }
 
     return game_state

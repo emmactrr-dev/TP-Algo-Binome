@@ -9,4 +9,6 @@ te suive. Tu ne sais pas combien de marches tu as passé, mais c’était long e
 éprouvant. Après avoir enfin réussi à descendre, tu débarques dans un nouveau
 couloir.""")
 
+    res = 99015
+
     return res

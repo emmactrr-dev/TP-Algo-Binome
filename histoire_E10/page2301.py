@@ -9,14 +9,18 @@ demandes si cette pièce mène à la sortie ou non, peut-être que cette porte n
 pas le bon choix à faire. Tu remarques qu’il y a des étagères sur les deux côtés de la
 pièce. Que préfères-tu faire ?""")
     
-    choix : str = input("1. Continuer . 2. Chercher . 3. Repartir en arrière")
+    print("")
+
+    print("1. Continuer . 2. Chercher . 3. Partir dans le couloir")
+
+    choix : str = input("> ")
     if choix == "1":
         print("""Tu décides d’aller ouvrir la porte pour voir sur quoi elle débouche. Tu
 t'avances, tu tournes la poignée, la porte n’est pas verrouillée. Cependant lorsque tu
 ouvres la porte, tu te retrouves nez à nez avec un mur de briques. Cette issue est
 condamnée, tu n’as donc pas d’autres choix que de faire demi-tour.""")
-        res = 2301
-    elif choix == "2" and not game_state["a cherché piece 2301"]:
+        res = 2300
+    elif choix == "2" and not game_state["piece 2301 cherchee"]:
         res = 23015
     elif choix == "3":
         print("""Tu sens que tu n’es pas à l’aise ici, ton stress augmente
@@ -25,5 +29,6 @@ de retourner dans le couloir et prendre une autre direction.""")
         res = 2300
     else:
         print("Choix invalide!")
-        res = -2
+        res = 2301
+
     return res

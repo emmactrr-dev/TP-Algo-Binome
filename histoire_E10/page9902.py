@@ -3,7 +3,6 @@ def page9902(game_state: dict) -> int:
     res : int = -2
 
     print("")
-    print("///") 
     
     print("""Tu décides d'aller dans le premier couloir. Celui-ci s’assombrit au fur et à mesure
 que tu avances. Il semble qu’il n’y ait rien ni personne, aucun indice, aucune aide. Tu
@@ -15,11 +14,11 @@ traverser. Au-dessus de ce gouffre se trouve un immense lustre en cristal, dont 
 taille est telle qu’il rafle le sol en se balançant sur le vide.""")
 
     print("1: Tu tentes une tarzan avec la lampe")
-    if game_state["a sauté pdt piece 2"]:
+    if game_state["a saute pdt piece 2"]:
         print("2: Tu essayes de sauter, ça a marché la dernière fois.")
     else:
         print("2: Tu essayes de sauter.")
-    print("3: [CHANCE]")
+    print("3: Tu te laisses tomber")
     print("4: Tu repars en arrière.")
 
     if "planche" in game_state["inventaire"]:
@@ -36,7 +35,7 @@ taille est telle qu’il rafle le sol en se balançant sur le vide.""")
     elif choix == "4":
         res = 9901
     elif choix == "PLANCHE" and "planche" in game_state["inventaire"]:
-        res = 99015
+        res = 9915
     else:
         print("Choix invalide")
         res = 9902

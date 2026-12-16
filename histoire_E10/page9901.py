@@ -8,14 +8,23 @@ def page9901(game_state: dict) -> int:
 deux couloirs qui se situent aux deux extrémités de la pièce Il n’y a aucune
 indication, tu dois donc suivre ton instinct. Ou pars-tu?""")
 
-    pages_adjacentes : dict = {"N": 9902, "S": 9903}
+    pages_adjacentes : dict = {"N": 9902, "S": 99015}
 
     afficher_page_backrooms(pages_adjacentes)
 
     choix: str = input("> ").upper()
 
     if choix in pages_adjacentes:
-        res = pages_adjacentes[choix]
+        if choix == "S" and game_state["a battu colorman"]:
+            if game_state["coffre ouvert"]:
+                res = 9906
+            else:
+                res = 9904
+        else:
+            if choix == "S":
+                print("Tu décides d’aller dans le deuxième couloir.")
+            res = pages_adjacentes[choix]
+
     else:
         print("Choix invalide")
         res = 9901
