@@ -1,5 +1,9 @@
+from ASCII.ascii_open_space import ascii_open_space
+from ASCII.ascii_distributeur import ascii_distributeur
 def page9916(game_state: dict) -> int:
     res : int = -2
+
+    ascii_open_space()
 
     print("""Tu marches encore un peu dans le tunnel éclairé, et celui-ci débouche sur une
 immense salle de travail, avec des bureaux, des ordinateurs, des livres. Un véritable
@@ -27,6 +31,8 @@ Il n’y a aucune menace présente dans le bureau
 avec toi, et tu as désormais accès à une machine qui te donne tout ce dont tu as
 besoin en illimité. Tu es épuisé(e), et tu n’es pas sûr(e) de vouloir retourner sur tes
 pas.""")
+
+    ascii_distributeur()
 
     print("""Tu retournes en arrière? Y/N""")
 

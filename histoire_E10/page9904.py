@@ -1,9 +1,11 @@
 from OUTILS.divers import prendre_degats
 from time import sleep
+from ASCII.ascii_coffre import ascii_coffre
 def page9904(game_state: dict) -> int:
     res : int = -2
 
-    
+    ascii_coffre()
+
     if game_state["a battu colorman"]:
         texte_combat : str = ", désormais abimée et salie par le combat qui vient de se produire"
     else:
@@ -28,6 +30,11 @@ def page9904(game_state: dict) -> int:
         elif game_state["competences"]["FORCE"] == 2:
             print("Tu arrives a casser le coffre mais tu fais mal a la main")
             prendre_degats(game_state, 5, True)
+            pv : int = game_state["pv"]           
+            if pv <= 0:
+                res = -2
+            else:
+                res = 9904
         elif game_state["competences"]["FORCE"] == 1:
             print("Tu te DETRUIS le bras sur le bois")
             prendre_degats(game_state, 15)

@@ -1,9 +1,10 @@
+from ASCII.ascii_trois_portes import ascii_trois_portes
 def page4(game_state:dict)->int:
     res : int = -2
 
     print("")
 
-    print("""Tu as enfin passé ce ravin de serpents, tu peux maintenant passer à la suite de ton
+    print("""Tu as enfin passé ce ravin de s, tu peux maintenant passer à la suite de ton
 périple. Tu quittes donc cette pièce sombre et froide. Une fois la porte fermée
 derrière toi, tu te sens soulagé(e), cette épreuve n’était pas des plus faciles, et ce
 n’est que le début. Désormais, tu te trouves dans un couloir étroit, et il y a trois
@@ -15,6 +16,8 @@ quitté ta cellule, en réalité tu n’en as aucune idée, mais tu es persuadé
 quelqu’un te surveillait, cette personne a dû remarquer que tu t’étais sauvé(e). Tu
 n’as donc pas le temps, ni même l’énergie, d’explorer les trois espaces qui se
 trouvent derrière chaque porte. Tu dois te décider, que choisis-tu ?""")
+
+    ascii_trois_portes()
 
     print("1 - Force . 2 - Chance . 3 - Intelligence . 4 - Tu prends la torche")
 

@@ -1,3 +1,4 @@
+from ASCII.ascii_mur_brique import ascii_mur_brique
 def page2301(game_state: dict) -> int:
     res : int = -2
 
@@ -19,6 +20,7 @@ pièce. Que préfères-tu faire ?""")
 t'avances, tu tournes la poignée, la porte n’est pas verrouillée. Cependant lorsque tu
 ouvres la porte, tu te retrouves nez à nez avec un mur de briques. Cette issue est
 condamnée, tu n’as donc pas d’autres choix que de faire demi-tour.""")
+        ascii_mur_brique()
         res = 2300
     elif choix == "2" and not game_state["piece 2301 cherchee"]:
         res = 23015

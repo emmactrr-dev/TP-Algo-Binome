@@ -1,10 +1,12 @@
 ## Porte de la Chance
-
+from ASCII.ascii_arene_des import ascii_arene_des
 from OUTILS.combat import partie_des
 def page10(game_state: dict) -> int:
     res : int = -2
 
     print("")
+
+    ascii_arene_des()
 
     print("""Tu as confiance en ta chance, tu décides donc d’emprunter la seconde porte. Tu es
 désormais dans un minuscule jardin, qui contient uniquement une table et une

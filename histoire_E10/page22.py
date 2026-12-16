@@ -1,3 +1,4 @@
+from ASCII.ascii_colimacon import ascii_colimacon
 def page22(game_state: dict) -> int:
     res : int = -2
 
@@ -14,6 +15,7 @@ ravin sans problème, tu peux alors continuer ton aventure.""")
 
     choix : str = input("> ")
     if choix == "1":
+        ascii_colimacon()
         print("""Tu poursuis ton chemin, tu traverses la pièce vitrée, et tu passes la porte de sortie.
 Tu fais désormais face à des escaliers tournants, et tu n’as pas d’autres choix que
 de monter. Tu montes un nombre incalculable de marches, et une fois arrivé(e) en

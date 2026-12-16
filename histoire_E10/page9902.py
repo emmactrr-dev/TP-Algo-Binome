@@ -1,9 +1,12 @@
 from OUTILS.divers import afficher_page_backrooms
+from ASCII.ascii_gros_trou import ascii_gros_trou
 def page9902(game_state: dict) -> int:
     res : int = -2
 
     print("")
     
+    ascii_gros_trou()
+
     print("""Tu décides d'aller dans le premier couloir. Celui-ci s’assombrit au fur et à mesure
 que tu avances. Il semble qu’il n’y ait rien ni personne, aucun indice, aucune aide. Tu
 continues d’avancer, mais le tunnel est si long que tu perds espoir d’une potentielle

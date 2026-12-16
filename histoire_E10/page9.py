@@ -1,9 +1,12 @@
 ## Porte de la Force
 
-from ASCII.ascii_jose import ascii_jose
+from ASCII.ascii_arene_du_j import ascii_arene_du_j
+from ASCII.ascii_j import ascii_j
 from OUTILS.combat import combat
 def page9(game_state: dict) -> int:
     res : int = -2
+
+    ascii_arene_du_j()
 
     print("""Tu as confiance en ta force, tu décides donc d’emprunter la première porte. Tu es
 désormais dans une énorme salle, qui ressemble à une arène de combat de
@@ -22,7 +25,7 @@ passé par ici, je commençais à sérieusement m’ennuyer...”. Tu ne répond
 continue. “Je suis le Big J, et tout ce dont tu as besoin de savoir c’est que tu n’as
 pas d’autre choix que de me tuer si tu espères sortir d’ici, et sache que personne ne
 m’a jamais vaincu”.""")
-    ascii_jose()
+    ascii_j()
 
     combat_gagne : bool = combat(game_state, {"nom":"Le J", "pv":20, "defense":0, "attaque":3, "mult attaque puissante" : 1.5, "chance attaque puissante": .5})
 

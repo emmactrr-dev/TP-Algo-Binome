@@ -1,4 +1,4 @@
-
+from ASCII.ascii_armure import ascii_armure
 def page3(game_state: dict) -> int:
     print("")
     
@@ -9,6 +9,9 @@ def page3(game_state: dict) -> int:
 en métal, légèrement abimée, certes, mais toujours utilisable. Après le peu
 d'épreuves que tu as vécu, une protection comme celle-ci serait idéale, mais vu son
 poids, elle risque aussi de potentiellement te ralentir dans ton périple.""")
+
+    ascii_armure()
+
     print("1- Tu l'équipes   2- Tu la laisses et tu continues ton chemin")
 
     choix : str = input("> ")

@@ -1,7 +1,10 @@
+from ASCII.ascii_festin import ascii_festin
 def page2306(game_state:dict) -> int:
     res : int = -2
 
     print("")
+
+    ascii_festin()
 
     print("""Tu choisis de t’avancer dans le couloir à ta droite. Il est beaucoup plus court que
 celui que tu as traversé précédemment, et il te conduit dans une nouvelle pièce, qui
