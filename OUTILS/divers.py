@@ -22,7 +22,14 @@ def prendre_degats(etat : dict, degats : int, afficher: bool = True) -> int:
     return degats_pris
 
 
-def wordle(game_state: dict, essais_max : int) -> bool:
+def wordle(essais_max : int) -> bool:
+    """
+    Paramètre:
+        essais_max : int > le nombre d'essais que le joueur a
+    Renvoie:
+        gagne: bool > Est-ce que le joueur a gagné le jeu
+    """
+    Paramètres
     gagne : bool = False
 
     # On ouvre le fichier txt contenant la liste de tous les mots (open), on la lit (.read) et on la convertie en liste de str (.split)
@@ -30,16 +37,14 @@ def wordle(game_state: dict, essais_max : int) -> bool:
         liste_mots_acceptes : list = f.read().split("\n")
 
     with open("OUTILS/wordle_mots_choisis.txt") as f:
-        mot_secret : str = choice(f.read().split("\n")) # on choisit un mot aléatoire
-        
-
+        mot_secret : str = choice(f.read().split("\n")) # on choisit un mot aléatoire 
 
     essais : int = 0
 
     while not gagne and essais < essais_max:
         mot_devine : str = input("> ").lower() # on met en minuscule
 
-# les listes sont trop grandes, donc pour être sûr qu'il n'y ai pas un mot qui peut être choisi sans etre dans les mots acceptes
+        # pour être sûr qu'il n'y ait pas un mot qui peut être choisi sans etre dans les mots acceptes
         if mot_devine in liste_mots_acceptes or mot_devine == mot_secret: 
             essais = essais + 1
 
@@ -47,7 +52,7 @@ def wordle(game_state: dict, essais_max : int) -> bool:
             afficher_mot(mot_devine, couleurs)
             print("Essai", essais, "/", essais_max)
         else:
-            print("mot invalide")
+            print("Mot invalide! [Le mot doit être de 5 lettres]")
 
         if mot_devine == mot_secret:
             gagne = True

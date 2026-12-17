@@ -1,5 +1,5 @@
 from OUTILS.divers import wordle
-
+from ASCII.ascii_wordle import ascii_wordle
 ## Porte de l'Intelligence
 
 def page11(game_state: dict) -> int:
@@ -8,6 +8,8 @@ def page11(game_state: dict) -> int:
     print("")
 
     essais_max : int = 8 + game_state["competences"]["INTELLIGENCE"]
+
+    ascii_wordle()
 
     print("""Tu as confiance en ton intelligence, tu décides donc d’emprunter la troisième porte.
 Tu es désormais dans une salle très moderne comparée à toutes celles que tu as
