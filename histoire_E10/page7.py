@@ -5,7 +5,7 @@ def page7(game_state : dict) -> int:
 
     print("")
 
-    print("""Malgré ta panique vis-à-vis des dagues, tu
+    print("""Malgré ta panique vis-à-vis des serpents, tu
 prends le temps d’observer les alentours en espérant trouver quelque chose qui
 pourrait t’aider. """)
     print("")
