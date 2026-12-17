@@ -25,7 +25,7 @@ considérerais alors que tu es digne de retrouver ta liberté. Mais par contre s
 perds, ne t’attends pas à ressortir d’ici intact. Commençons alors cette partie ;)""")
 
 
-    print("Devine si la somme des dès est pair ou impaire)
+    print("Devine si la somme des dès est pair ou impaire")
     jeu_gagne : bool = partie_des(game_state)
 
     if jeu_gagne:
