@@ -4,7 +4,8 @@ def page4(game_state:dict)->int:
 
     print("")
 
-    print("""Tu as enfin passé ce ravin de s, tu peux maintenant passer à la suite de ton
+    print("""Tu as enfin passé ce ravin de serpents,
+tu peux maintenant passer à la suite de ton
 périple. Tu quittes donc cette pièce sombre et froide. Une fois la porte fermée
 derrière toi, tu te sens soulagé(e), cette épreuve n’était pas des plus faciles, et ce
 n’est que le début. Désormais, tu te trouves dans un couloir étroit, et il y a trois
