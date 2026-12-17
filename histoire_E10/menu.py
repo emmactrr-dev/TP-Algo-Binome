@@ -20,7 +20,6 @@ que tu pourras trouver.""")
 
     # COMPETENCE HAUTE
 
-    reponse_acceptee : bool = False
     indice_haute : int = choix_competence("HAUTE", competences)
 
     competence_haute : str = liste_competences[indice_haute]
@@ -30,7 +29,6 @@ que tu pourras trouver.""")
 
     # COMPETENCE MOYENNE
 
-    reponse_acceptee = False
     indice_moyenne : int = choix_competence("MOYENNE", competences)
 
     competence_moyenne : str = liste_competences[indice_moyenne]
@@ -40,7 +38,6 @@ que tu pourras trouver.""")
 
     # COMPETENCE BASSE
 
-    reponse_acceptee = False
     indice_bas : int = choix_competence("BASSE", competences)
 
     competence_basse : str = liste_competences[indice_bas]
