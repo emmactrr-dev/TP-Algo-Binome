@@ -44,14 +44,14 @@ atterrir ici. Tu hésites à nouveau, est-ce le bon chemin à emprunter ? [Y/N]"
         if choix == "Y":
             print("""Tu hésites, mais et si l’espace qui se cache derrière contient de
 précieux éléments qui te permettront de t’enfuir d’ici, ou encore mieux, et si la liberté
-se trouvait directement là ? Ton choix est fait, tu oublies le ravin de dagues, et tu te
+se trouvait directement là ? Ton choix est fait, tu oublies le ravin de serpents, et tu te
 concentres sur ton nouveau chemin, tout en n’oubliant pas ton objectif : te sauver
 d’ici.""")
             res = 8
         else:
             print("""Tu n’oublies pas ton objectif, et tu es sûr(e) que suivre le chemin
 de cette trappe ne te mènera pas à la sortie, tu décides donc de simplement prendre
-la dague, et de retourner au ravin rempli de dagues, que tu réussis à traverser sans
+la dague, et de retourner au ravin rempli de serpents, que tu réussis à traverser sans
 problème grâce à ton arme. Tu parviens donc à continuer ton aventure.""")
             res = 2
 
