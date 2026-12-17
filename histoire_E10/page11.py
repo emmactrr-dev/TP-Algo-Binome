@@ -27,7 +27,7 @@ lettre est jaune, c’est qu’elle est contenue dans le mot, mais qu’elle n�
 bonne place, et enfin si la lettre est verte, c’est qu’elle est contenue dans le mot et
 qu’elle est bien placée. Bonne chance.”""")
 
-    gagne : bool = wordle(game_state, essais_max)
+    gagne : bool = wordle(essais_max)
 
     if gagne:
         res = 12

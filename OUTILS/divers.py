@@ -29,7 +29,6 @@ def wordle(essais_max : int) -> bool:
     Renvoie:
         gagne: bool > Est-ce que le joueur a gagné le jeu
     """
-    Paramètres
     gagne : bool = False
 
     # On ouvre le fichier txt contenant la liste de tous les mots (open), on la lit (.read) et on la convertie en liste de str (.split)
