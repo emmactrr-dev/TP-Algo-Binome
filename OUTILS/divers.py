@@ -86,7 +86,7 @@ def correction_couleurs(mot_devine: str, mot_secret: str) -> str:
 
     return "".join(couleurs) # On transforme la liste en string 
 
-
+# on renvoie les indices de certaines couleurs (couleurs_acceptees) 
 def indices_couleurs(couleurs: list, couleurs_acceptees: list):
     indices : list = []
     for i in range(len(couleurs)):
@@ -95,22 +95,22 @@ def indices_couleurs(couleurs: list, couleurs_acceptees: list):
     
     return indices
     
-        
+#compte le nombre de fois qu'une lettre apparaît aux indices donnes
 def compte_lettre(mot : str, lettre: str, indices : list) -> int:
     compte : int = 0
     
     for i in indices:
         if i < len(mot) and mot[i] == lettre:
-            compte = compte + 1
+            compte += 1
 
     return compte
 
 
+#on utilise des codes ANSI afin de colorer les lettres
 def afficher_mot(mot : str, couleurs : str) -> None:
     res : None = None
 
     codes_couleurs : dict = {"R" : "91m", "V": "92m", "J": "93m"}
-
 
     texte_a_afficher : str = ""
 
@@ -123,6 +123,7 @@ def afficher_mot(mot : str, couleurs : str) -> None:
 
     return res
 
+#on affiche les différentes direction qu'on peut prendre
 def afficher_page_backrooms(pieces_adjacentes: dict) -> None:
     res : None = None
 

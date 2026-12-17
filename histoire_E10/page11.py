@@ -23,7 +23,7 @@ Un mot s’affiche sur l’écran : “WORDLE”. La voix se remet à parler : �
 nouvelle épreuve, elle s’inspire fortement du jeu Wordle, votre objectif est simple : tu
 as""", essais_max, """essais pour trouver un mot de cinq lettres, et vous aurez des indications pour
 vous aider. Si une lettre est rouge c’est qu’elle n’est pas dans le mot cherché, si une
-lettre est orange, c’est qu’elle est contenue dans le mot, mais qu’elle n’est pas à la
+lettre est jaune, c’est qu’elle est contenue dans le mot, mais qu’elle n’est pas à la
 bonne place, et enfin si la lettre est verte, c’est qu’elle est contenue dans le mot et
 qu’elle est bien placée. Bonne chance.”""")
 

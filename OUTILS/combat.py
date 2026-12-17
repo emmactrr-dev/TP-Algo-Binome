@@ -29,6 +29,7 @@ def combat(game_state: dict, monstre: dict) -> bool:
     while game_state["pv"] > 0 and monstre["pv"] > 0:
         print("PV", game_state["nom"], ":", game_state["pv"], "| PV", monstre["nom"], ":", monstre["pv"]) # on affiche la vie des deux
 
+        # par rapport aux stats du monstre, on vérifie si il fait une grosse attaque, et on prévient le joueur
         degats_attaque_monstre : bool = monstre["attaque"]
         if random() <= monstre["chance attaque puissante"]:
             print(monstre["nom"], "semble préparer une grosse attaque")
@@ -71,19 +72,6 @@ def combat(game_state: dict, monstre: dict) -> bool:
     return res
 
 
-def combat_dragon(gameState: dict) -> bool:
-    """Combat contre un dragon. Retourne True si le héros gagne."""
-    monstre: dict = {"nom": "dragon", "vie": 20, "force": 4}
-    res: bool = combat(gameState, monstre)
-    return res
-
-
-def combat_orc(gameState: dict) -> bool:
-    """Combat contre un orc. Retourne True si le héros gagne."""
-    monstre: dict = {"nom": "orc", "vie": 8, "force": 2}
-    res: bool = combat(gameState, monstre)
-    return res
-
 
 # On simule une partie de dé, mais on triche par rapport à la chance du joueur
 def partie_des(game_state : dict) -> bool:
@@ -100,13 +88,13 @@ def partie_des(game_state : dict) -> bool:
     elif game_state["competences"]["CHANCE"] == 2:
         gagne = random() >= 0.5 # 50% chance de gagner
     else:
-        gagne = random() >= 0.99
+        gagne = random() >= 0.99 # 1% chance de gagner
 
     # parite: 0 => pair et 1 => impair
     if gagne:
-        parite : int = int(choix) - 1 # 2 devient 1 et 1 devient 0 : on inverse la parite
+        parite : int = int(choix) - 1 # choix = 1 => 0 et choix = 2 => 1 car les choix sont 1: Pair, 2:Impair
     else:
-        parite : int = int(choix) % 2 # même parité mais 2 devient 0
+        parite : int = int(choix) % 2 # choix = 1 => 1 et choix 2 => 0 ainsi le joueur perd 
     print(randint(1,6)*2 - parite) # on triche pour qu'il soit de la parité qu'on veut (afin que le joueur perde ou gagne)
 
     return gagne

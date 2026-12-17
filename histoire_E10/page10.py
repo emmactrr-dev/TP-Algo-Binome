@@ -24,6 +24,8 @@ partir, car si tu arrives à me prouver que tu es suffisamment malin/maligne, je
 considérerais alors que tu es digne de retrouver ta liberté. Mais par contre si tu
 perds, ne t’attends pas à ressortir d’ici intact. Commençons alors cette partie ;)""")
 
+
+    print("Devine si la somme des dès est pair ou impaire)
     jeu_gagne : bool = partie_des(game_state)
 
     if jeu_gagne:

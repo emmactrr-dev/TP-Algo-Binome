@@ -14,7 +14,7 @@ Ne coupez le fil jaune que si le numéro de série est divisible par 3
 Si aucun des autres fils ne convient, coupez le premier fil tout en haut. (position 1)""")
 
     num_serie: str = str(randint(0,1000000))
-    num_serie = num_serie.rjust(7, "0")
+    num_serie = num_serie.rjust(7, "0") # on met des 0 a gauche pour faire joli (afin que num_serie soit de longueur 7)
 
     print("")
     print("Numéro de série:", num_serie)
