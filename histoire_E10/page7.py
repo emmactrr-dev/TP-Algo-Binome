@@ -14,7 +14,7 @@ conduit directement dans une nouvelle pièce, qui ressemble étrangement à un
 bureau abandonné. La salle est poussiéreuse et n’est pas complètement vide,
 contrairement à tous les autres lieux que tu as exploré jusque-là. Tu décides de
 fouiller un peu, dans l’espoir de trouver un objet qui pourrait t’aider face à ces
-dagues. Après avoir observé longuement chaque recoin de cette pièce, tu trouves
+serpents. Après avoir observé longuement chaque recoin de cette pièce, tu trouves
 une dague, qui était cachée dans un des murs de la pièce, et tu décides de la
 conserver, elle pourra toujours t’être utile.""")
     print("")
